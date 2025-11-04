@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DOM XSS Lab (LOCAL ONLY)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>DOM XSS Lab — Local Only</h1>
+
+    <section>
+      <h2>Reflected from query string (unsafe)</h2>
+      <p>Open this page with <code>?q=&lt;script&gt;alert(1)&lt;/script&gt;</code>.</p>
+      <div id="out-query" class="box">results go here</div>
+    </section>
+
+    <section>
+      <h2>Reflected from hash (unsafe)</h2>
+      <p>Use URL like <code>#msg=&lt;img src=x onerror=alert(2)&gt;</code></p>
+      <div id="out-hash" class="box">hash results go here</div>
+    </section>
+
+    <section>
+      <h2>Attribute & JS context (unsafe)</h2>
+      <p>Try: <code>?name=&lt;img src=x onerror=alert(3)&gt;</code></p>
+      <div id="avatar-wrapper" class="box"></div>
+    </section>
+
+    <section>
+      <h2>Controls</h2>
+      <label>
+        Enter text to reflect:
+        <input id="manual" placeholder="type something" />
+      </label>
+      <button id="inject">Inject (unsafe)</button>
+      <button id="safe-inject">Inject (safe)</button>
+    </section>
+
+    <hr/>
+    <small class="note">This page is intentionally vulnerable for education. Do not publish.</small>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
